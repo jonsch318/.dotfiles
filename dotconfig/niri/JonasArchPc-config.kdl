@@ -88,11 +88,11 @@ output "DP-1" {
     mode "3840x2160@240"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
-    scale 1.33
+    scale 1.33333
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
-    transform "normal"
+    //transform "normal"
 
     // Position of the output in the global coordinate space.
     // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
@@ -103,23 +103,23 @@ output "DP-1" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=0 y=0
+    position x=0 y=280
 }
-/-output "DP-2" {
+output "DP-2" {
     // Resolution and, optionally, refresh rate of the output.
     // The format is "<width>x<height>" or "<width>x<height>@<refresh rate>".
     // If the refresh rate is omitted, niri will pick the highest refresh rate
     // for the resolution.
     // If the mode is omitted altogether or is invalid, niri will pick one automatically.
     // Run `niri msg outputs` while inside a niri instance to list all outputs and their modes.
-    mode "1920x1080@144"
+    mode "1920x1080@60"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1
 
     // Transform allows to rotate the output counter-clockwise, valid values are:
     // normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270.
-    transform "normal"
+    transform "270"
 
     // Position of the output in the global coordinate space.
     // This affects directional monitor actions like "focus-monitor-left", and cursor movement.
@@ -130,7 +130,11 @@ output "DP-1" {
     // so to put another output directly adjacent to it on the right, set its x to 1920.
     // If the position is unset or results in an overlap, the output is instead placed
     // automatically.
-    position x=1920 y=0
+    position x=2880 y=0
+
+    layout { 
+      default-column-width { proportion 1.0; }
+    }
 }
 
 environment {
@@ -359,6 +363,15 @@ window-rule {
       off
     }
 }
+window-rule {
+    match app-id=r#"com.mitchellh.ghostty"#
+    geometry-corner-radius 8
+    clip-to-geometry true
+
+    focus-ring {
+      off
+    }
+}
 
 // Window rules let you adjust behavior for individual windows.
 // Find more information on the wiki:
@@ -446,9 +459,9 @@ binds {
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Mod+T hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty" "-e" "/usr/bin/fish"; }
-    Mod+Return hotkey-overlay-title="Open Terminal" { spawn "alacritty"; }
+    Mod+Return hotkey-overlay-title="Open Terminal" { spawn "ghostty"; }
     Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Ctrl+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
+    Mod+Alt+L hotkey-overlay-title="Lock the Screen: hyprlock" { spawn "hyprlock"; }
     //Mod+Space repeat=false hotkey-overlay-title="Run App: fuzzel" { spawn "fuzzel" "-w" "75" "-b" "24242aff" "--prompt-color" "ffffffff" "--placeholder-color" "ffffffbf" "--input-color" "ffffffff" "-t" "ffffffcf" "--match-color" "ffffffef" "--selection-color" "ffffffff" "-F" "filename,name,generic,keywords" "--font" "/usr/share/fonts/TTF/HankenGrotesk-Regular.ttf,/usr/share/fonts/TTF/JetBrainsMonoNerdFontMono-Regular.ttf" "-p" "  " "-P" "12"; }
     Mod+Space repeat=false hotkey-overlay-title="Run APP" { spawn "vicinae" "toggle"; }
 
