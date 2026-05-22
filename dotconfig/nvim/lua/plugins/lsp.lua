@@ -141,6 +141,7 @@ return {
 
 			-- Kotlin
 			vim.lsp.enable("kotlin_lsp")
+			vim.lsp.enable("gradle-language-server")
 		end,
 	},
 }

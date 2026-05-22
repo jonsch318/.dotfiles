@@ -126,3 +126,17 @@ end)
 vim.keymap.set("n", "<leader>A", function()
 	require("nvim-treesitter-textobjects.swap").swap_previous("@parameter.outer")
 end)
+
+-- FILES
+vim.keymap.set("n", "-", function()
+	require("mini.files").open()
+end, { desc = "Open File Explorer" })
+
+vim.keymap.set("n", "=", function()
+	require("mini.files").open(vim.api.nvim_buf_get_name(0))
+end, { desc = "Open File Explorer" })
+
+-- FORMATTING
+vim.keymap.set("n", "<C-A-l>", function()
+	require("conform").format({ async = true })
+end, { desc = "Format Buffer Conform" })

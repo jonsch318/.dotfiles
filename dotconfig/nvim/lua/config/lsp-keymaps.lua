@@ -38,13 +38,19 @@ vim.keymap.set("n", "gri", function()
 	require("fzf-lua").lsp_implementations()
 end, { desc = "Goto References" })
 
-vim.keymap.set("n", "grf", function()
+vim.keymap.set("n", "gf", function()
 	require("fzf-lua").lsp_finder()
 end, { desc = "Finder" })
 
+vim.keymap.set("n", "grf", function()
+	require("conform").format({
+		async = true,
+	})
+end, { desc = "Format (Conform)" })
+
 vim.keymap.set("n", "grF", function()
 	vim.lsp.buf.format()
-end, { desc = "Finder" })
+end, { desc = "Format (LSP)" })
 
 vim.keymap.set("n", "grt", function()
 	require("fzf-lua").lsp_typedefs()
