@@ -11,14 +11,6 @@ if set -q virtme_hostname
 end
 
 starship init fish | source
-# zoxide init --cmd cd fish | source
-
-#FNM
-set FNM_PATH "/home/jonas/.local/share/fnm"
-if [ -d "$FNM_PATH" ]
-    fish_add_path $FNM_PATH
-    fnm env --shell fish | source
-end
 
 set -x GPG_TTY (tty)
 set -x SSH_AUTH_SOCK (gpgconf --list-dirs agent-ssh-socket)
@@ -40,12 +32,6 @@ end
 
 bind -M insert $sudope_sequence sudope
 
-# pnpm
-set -gx PNPM_HOME "/home/jonas/.local/share/pnpm"
-fish_add_path $PNPM_HOME
-# pnpm end
+zoxide init fish | source
 
-# pnpm end
-
-# ANNOYING THINGS
-#fish_add_path $HOME/.krew/bin
+fnm env --use-on-cd --shell fish | source
