@@ -17,13 +17,16 @@ depends = ["gnupg", "git"]
 "dotconfig/ghostty" = "~/.config/ghostty"
 
 [cmd]
-depends=["bash", "fish", "starship", "nvim", "zellij", "helix", "yazi", "alacritty", "native-nvim"]
+depends=["bash", "fish", "starship", "nvim", "zellij", "helix", "yazi", "alacritty", "native-nvim", "zsh"]
 
 [bash.files]
 "dotbashrc" = "~/.bashrc"
 "dotbash_profile" = "~/.bash_profile"
 "dotbash_logout" = "~/.bash_logout"
 "dotinputrc" = "~/.inputrc"
+
+[zsh.files]
+"dotzshrc" = "~/.zshrc"
 
 [fish.files]
 "dotconfig/fish" = "~/.config/fish"
