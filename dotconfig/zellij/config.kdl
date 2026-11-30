@@ -264,8 +264,8 @@ plugins {
 
 		autolock location="file:~/.config/zellij/plugins/zellij-autolock.wasm" {
 			is_enabled true
-			triggers "nvim|vim|fzf|zoxide|lf|yazi|git|aerc"
-			watch_triggers "fzf|zoxide|atac|git|lf|yazi|aerc"
+			triggers "nvim|vim|fzf|zoxide|lf|yazi|git|aerc|tio"
+			watch_triggers "fzf|zoxide|atac|git|lf|yazi|aerc|tio"
 			watch_interval "1.0"
 			reaction_seconds "0.5"
 		}
@@ -476,3 +476,7 @@ show_startup_tips false
 // Default: true
 // 
 // show_release_notes false
+terminal {
+    font "Iosevka NF"
+    font_size 16
+}
