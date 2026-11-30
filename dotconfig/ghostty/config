@@ -5,3 +5,5 @@ font-family = Iosevka NF
 font-size = 16
 
 app-notifications = no-clipboard-copy
+
+shell-integration-features = ssh-terminfo
