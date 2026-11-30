@@ -14,6 +14,7 @@ return {
 				yaml = { "yamllint" },
 				["yaml.ghaction"] = { "actionlint" },
 				kotlin = { "ktlint" },
+        python = { "flake8" },
 			}
 
 			require("lint").linters.sqlfluff.args = {

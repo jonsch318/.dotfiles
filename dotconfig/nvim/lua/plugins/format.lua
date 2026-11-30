@@ -40,6 +40,7 @@ return {
 				sql = { "sqlfluff" },
 				templ = { "templ" },
 				kotlin = { "ktlint" },
+        python = { "isort", "yapf"}
 			},
 			default_format_opts = {
 				lsp_format = "fallback",
