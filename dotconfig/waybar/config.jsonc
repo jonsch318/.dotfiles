@@ -33,7 +33,7 @@
 		{{/if}}
 		"disk",
 		"tray",
-		"wireplumber",
+    "custom/wpwidget",
 		"bluetooth",
 		"clock"
 	],
@@ -183,25 +183,30 @@
 		"tooltip-format": "{status}",
 		"on-click": "overskride"
 	},
-	"wireplumber": {
-		"scroll-step": 5, // %, can be a float
-		"format": "{icon}  {volume}%",
-		"format-bluetooth": "{icon}  {volume}% ",
-		"format-bluetooth-muted": "  {icon}",
-		"format-muted": " ",
-		"format-icons": {
-			"headphone": " ",
-			"hands-free": " ",
-			"headset": " ",
-			"phone": " ",
-			"portable": " ",
-			"car": " ",
-			"default": [
-				" ",
-				" ",
-				" "
-			]
-		},
-		"on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-	}
+  "custom/wpwidget": {
+    "exec": "$HOME/.local/bin/wpwidget status",
+    "return-type": "json",
+    "escape": true,
+    "interval": 1,
+    "format": "{icon}  {text}",
+    "format-icons": {
+      "headphone": " ",
+      "hands-free": " ",
+      "headset": " ",
+      "phone": " ",
+      "portable": " ",
+      "car": " ",
+      "muted": " ",
+      "unavailable": " ",
+      "default": [" ", " ", " "]
+    },
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/wpwidget popup",
+    "on-click-right": "$HOME/.local/bin/wpwidget mute",
+    "on-click-middle": "$HOME/.local/bin/wpwidget mute --kind input",
+    "on-scroll-up": "$HOME/.local/bin/wpwidget volume up --step 5",
+    "on-scroll-down": "$HOME/.local/bin/wpwidget volume down --step 5",
+    "smooth-scrolling-threshold": 1,
+    "exec-on-event": false
+  }
 }

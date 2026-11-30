@@ -159,3 +159,18 @@ label:focus {
 #tray menu {
   font-family: sans-serif;
 }
+
+#custom-wpwidget,
+#custom-wpwidget-input {
+    padding: 0 10px;
+    background-color: #27272a;
+    color: #f4f4f5;
+    border-radius: 9999px;
+    margin: 0;
+}
+#custom-wpwidget.muted,
+#custom-wpwidget-input.muted { background-color: #458588; }
+#custom-wpwidget.error,
+#custom-wpwidget.disconnected,
+#custom-wpwidget-input.error,
+#custom-wpwidget-input.disconnected { color: #f8c784; }
