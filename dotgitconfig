@@ -50,3 +50,5 @@
 	suppressCc = all
 	confirm = always
 
+[color]
+	ui = auto
