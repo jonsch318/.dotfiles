@@ -57,3 +57,5 @@ vim.diagnostic.config({
 		prefix = "",
 	},
 })
+
+vim.o.exrc = true

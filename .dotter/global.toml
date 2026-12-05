@@ -82,7 +82,7 @@ depends=["waybar", "mako", "hyprpaper", "hypridle", "hyprlock", "graphical"]
 "dotconfig/hypr/hyprlock.conf" = "~/.config/hypr/hyprlock.conf"
 
 [niri]
-depends=["waybar", "mako", "graphical"]
+depends=["waybar", "mako", "hypridle", "hyprlock", "graphical"]
 
 [waybar.files]
 "dotconfig/waybar/config.jsonc" = "~/.config/waybar/config.jsonc"

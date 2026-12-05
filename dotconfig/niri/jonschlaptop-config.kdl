@@ -67,6 +67,14 @@ input {
     // Focus windows and outputs automatically when moving the mouse into them.
     // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
     focus-follows-mouse max-scroll-amount="10%"
+
+    // Let systemd-logind handle the power button instead of niri.
+    // niri (up to 26.04) re-suspends on the power-key event that woke the
+    // laptop, so it wakes for a moment and immediately sleeps again.
+    // See https://github.com/niri-wm/niri/issues/2233
+    // This requires HandlePowerKey=suspend in /etc/systemd/logind.conf.d/,
+    // otherwise the power button falls back to logind's default (power off).
+    disable-power-key-handling
 }
 
 // You can configure outputs by their name, which you can find
