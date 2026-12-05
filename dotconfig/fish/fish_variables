@@ -1,6 +1,5 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
-SETUVAR --export ANDROID_AVD_HOME:/home/jonas/games/misc/\x2eandroid/avd
 SETUVAR --export FNM_PATH:/home/jonas/\x2elocal/share/fnm
 SETUVAR --export GUROBI_HOME:/opt/gurobi1203/linux64
 SETUVAR --export KEYID:0x1B95684041835F5F
