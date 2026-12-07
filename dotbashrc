@@ -33,3 +33,7 @@ fi
 if [[ -n $virtme_hostname ]]; then
   exec sudo -s
 fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/jonas/.local/bin:$PATH"

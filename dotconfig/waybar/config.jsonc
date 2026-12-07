@@ -33,6 +33,7 @@
 		{{/if}}
 		"disk",
 		"tray",
+    "custom/nmwidget",
     "custom/wpwidget",
 		"bluetooth",
 		"clock"
@@ -207,6 +208,25 @@
     "on-scroll-up": "$HOME/.local/bin/wpwidget volume up --step 5",
     "on-scroll-down": "$HOME/.local/bin/wpwidget volume down --step 5",
     "smooth-scrolling-threshold": 1,
+    "exec-on-event": false
+  },
+  "custom/nmwidget": {
+    "exec": "$HOME/.local/bin/nmwidget status",
+    "return-type": "json",
+    "escape": true,
+    "interval": 3,
+    "format": "{icon}  {text}",
+    "format-icons": {
+      "wifi": "",
+      "ethernet": "󰈀",
+      "vpn": "󰌾",
+      "offline": "󰖪",
+      "unavailable": "󰅛",
+      "default": "󰖩"
+    },
+    "tooltip": true,
+    "on-click": "$HOME/.local/bin/nmwidget popup",
+    "on-click-right": "$HOME/.local/bin/nmwidget edit",
     "exec-on-event": false
   }
 }

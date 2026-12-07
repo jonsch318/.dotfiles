@@ -174,3 +174,15 @@ label:focus {
 #custom-wpwidget.disconnected,
 #custom-wpwidget-input.error,
 #custom-wpwidget-input.disconnected { color: #f8c784; }
+
+
+#custom-nmwidget {
+    padding: 0 10px;
+    background-color: #27272a;
+    border-radius: 9999px;
+    color: #f4f4f5;
+    margin: 0;
+}
+#custom-nmwidget.vpn { background-color: #3e3560; color: #e4dbff; }
+#custom-nmwidget.offline { background-color: #383d48; color: #c5ccda; }
+#custom-nmwidget.error { background-color: #383d48; color: #ffcf95; }

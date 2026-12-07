@@ -9,3 +9,7 @@ zstyle :compinstall filename '/home/jonas/.zshrc'
 autoload -Uz compinit
 compinit
 # End of lines added by compinstall
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/jonas/.local/bin:$PATH"

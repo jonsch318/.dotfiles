@@ -35,3 +35,7 @@ bind -M insert $sudope_sequence sudope
 zoxide init fish | source
 
 fnm env --use-on-cd --shell fish | source
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/home/jonas/.local/bin" $PATH
