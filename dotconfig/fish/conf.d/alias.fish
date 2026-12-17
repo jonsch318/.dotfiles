@@ -1,19 +1,21 @@
-alias mv="mv -iv"
-alias rm="rm -v"
+status is-interactive; or return
+
+abbr -a mv "mv -iv"
+abbr -a rm "rm -v"
 
 if command -sq rsync
-	alias cp="rsync -iv"
+    abbr -a cp "rsync -iv"
 end
 
 if command -sq yazi
-	alias lf="yazi"
+    abbr -a lf "yazi"
 end
 
 if command -sq exa
-	alias l="exa -lahg --icons --octal-permissions"
-	alias ll="exa -lhg --icons --octal-permissions"
+    abbr -a l "exa -lahg --icons --octal-permissions"
+    abbr -a ll "exa -lhg --icons --octal-permissions"
 end
 
 if command -sq helix
-	abbr hx helix
+    abbr -a hx helix
 end

@@ -1,3 +1,9 @@
+# Added by Antigravity CLI installer
+case ":$PATH:" in
+  *":/home/jonas/.local/bin:"*) ;;
+  *) export PATH="/home/jonas/.local/bin:$PATH" ;;
+esac
+
 # Check if in development environment (toolbox or devkit)
 IN_DEV_ENV=false
 
@@ -12,7 +18,9 @@ if [[ "$IN_DEV_ENV" == "true" ]]; then
 fi
 
 # Check if is interactive-session i.e. fish should be started in zellij
-if [[ $(ps --no-header --pid=$PPID --format=comm) != "fish" && -z ${BASH_EXECUTION_STRING} && -z ${ZELLIJ} && -z ${virtme_hostname} ]]; then
+_ppid_comm=""
+[[ -r /proc/$PPID/comm ]] && read -r _ppid_comm < "/proc/$PPID/comm"
+if [[ "$_ppid_comm" != "fish" && -z ${BASH_EXECUTION_STRING} && -z ${ZELLIJ} && -z ${virtme_hostname} ]]; then
   shopt -q login_shell && LOGIN_OPTION='--login' || LOGIN_OPTION=''
   export SHELL="/usr/bin/fish"
 
@@ -33,7 +41,3 @@ fi
 if [[ -n $virtme_hostname ]]; then
   exec sudo -s
 fi
-
-
-# Added by Antigravity CLI installer
-export PATH="/home/jonas/.local/bin:$PATH"

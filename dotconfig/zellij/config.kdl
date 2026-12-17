@@ -305,7 +305,7 @@ default_mode "normal"
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
 // 
-// default_shell "fish"
+default_shell "/usr/bin/fish"
  
 // Choose the path to override cwd that zellij will use for opening new panes
 // 
@@ -475,7 +475,7 @@ show_startup_tips false
 // Whether to show release notes on first version run
 // Default: true
 // 
-// show_release_notes false
+show_release_notes false
 terminal {
     font "Iosevka NF"
     font_size 16

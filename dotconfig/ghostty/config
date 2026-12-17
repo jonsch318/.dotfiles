@@ -6,4 +6,7 @@ font-size = 16
 
 app-notifications = no-clipboard-copy
 
+gtk-single-instance = true
+command = /usr/bin/zellij
+shell-integration = fish
 shell-integration-features = ssh-terminfo
